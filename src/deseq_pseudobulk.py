@@ -21,7 +21,7 @@ MIN_CELLS = 10               # minimum nuclei per pseudobulk sample
 N_PER_STRAIN = 3             # all three animals per strain required
 
 
-# ---------------------------------------------------------------- utilities
+# ----------------- utilities
 def load_gene_symbols(map_path):
     """Ensembl ID -> symbol (BioMart, Ensembl 116). Reads the saved table; queries BioMart only if missing."""
     if os.path.exists(map_path):
@@ -43,7 +43,7 @@ def bh(df, pcol, padj_col):
     return out
 
 
-# ---------------------------------------------------------------- pseudobulk
+# -------------------- pseudobulk
 def make_pseudobulk(a, region, group_col=GROUP_COL, exclude=("Other", "Low-confidence"), min_cells=MIN_CELLS):
     """Sum counts per cell-type group x animal; round only the sums. Returns AnnData (pseudobulks x genes)."""
     obs = a.obs
@@ -71,12 +71,6 @@ def make_pseudobulk(a, region, group_col=GROUP_COL, exclude=("Other", "Low-confi
     assert set(meta.loc[meta["Species"] == ALT, "Animal_Number"]) <= set(WKY)
     return ad.AnnData(X=counts, obs=meta, var=pd.DataFrame(index=a.var_names.copy()))
 
-
-def whole_region_pseudobulk(a, region):
-    """One pseudobulk per animal from all nuclei of a region."""
-    a2 = a.copy()
-    a2.obs[GROUP_COL] = "whole_region"
-    return make_pseudobulk(a2, region, exclude=())
 
 
 def testable_groups(p, n_per_strain=N_PER_STRAIN):
@@ -135,48 +129,3 @@ def de_one_group(p, region, group, inference, design="~ Species"):
     r["min_nuclei_pb"] = int(meta["n_cells"].min())
     r["n_genes_tested"] = len(r)
     return r
-
-
-def de_joint_regions(pbs, inference):
-    """Supervisor's tissue-level model: whole-region pseudobulks of several regions, ~ region + Species."""
-    genes = pbs[0].var_names
-    for p in pbs[1:]:
-        genes = genes.intersection(p.var_names)
-    pj = ad.concat([p[:, genes] for p in pbs], join="inner")
-    meta = pj.obs[["region", "Animal_Number", "Species", "n_cells", "total_counts"]].astype(
-        {"region": str, "Species": str})
-    counts = np.asarray(pj.X)
-    keep = filter_by_expr(counts, meta["Species"].values)
-    counts_df = pd.DataFrame(counts[:, keep], index=meta.index, columns=pj.var_names[keep])
-    r = run_deseq(counts_df, meta, "~ region + Species", inference)
-    return r, meta
-
-
-# ---------------------------------------------------------------- regions and DRN
-def shared_between_regions(res, groups, regions=("HIPO", "MPFC")):
-    """Intersection-union test: p = max of the two threshold-test P-values, BH within group, same direction."""
-    out = []
-    for g in groups:
-        a = res[(res["region"] == regions[0]) & (res["cell_group"] == g)][
-            ["gene_id", "symbol", "log2FoldChange", "pvalue_thr"]]
-        b = res[(res["region"] == regions[1]) & (res["cell_group"] == g)][
-            ["gene_id", "log2FoldChange", "pvalue_thr"]]
-        x = a.merge(b, on="gene_id", suffixes=(f"_{regions[0]}", f"_{regions[1]}")).dropna(
-            subset=[f"pvalue_thr_{regions[0]}", f"pvalue_thr_{regions[1]}"])
-        x["p_conj"] = x[[f"pvalue_thr_{regions[0]}", f"pvalue_thr_{regions[1]}"]].max(axis=1)
-        x["padj_conj"] = multipletests(x["p_conj"], method="fdr_bh")[1]
-        x["same_direction"] = (np.sign(x[f"log2FoldChange_{regions[0]}"])
-                               == np.sign(x[f"log2FoldChange_{regions[1]}"]))
-        x["shared_DEG"] = (x["padj_conj"] < 0.05) & x["same_direction"]
-        x.insert(0, "cell_group", g)
-        out.append(x)
-    return pd.concat(out, ignore_index=True)
-
-
-
-def lcpm_group(p, group):
-    """log2(CPM + 1), animals x genes, passing pseudobulks of one cell-type group."""
-    sub = p[(p.obs["cell_group"] == group) & p.obs["passes_min_cells"]]
-    cnt = pd.DataFrame(np.asarray(sub.X), index=sub.obs["Animal_Number"].astype(str).values,
-                       columns=sub.var_names)
-    return np.log2(cnt.div(cnt.sum(axis=1), axis=0) * 1e6 + 1)
