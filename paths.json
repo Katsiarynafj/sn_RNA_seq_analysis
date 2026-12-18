@@ -1,0 +1,174 @@
+{
+  "roots": {
+    "clean": "/home/kdubr/ScaleBio_data/outputMC/seurat_output/clean_adata/3.5k_exp_cells_10k_droplets_included",
+    "output": "/home/kdubr/ScaleBio_data/outputMC/seurat_output",
+    "samples": "/home/kdubr/ScaleBio_data/outputMC/samples",
+    "data": "/home/kdubr/ScaleBio_data/outputMC/seurat_output"
+  },
+  "entries": {
+    "clean_data": {
+      "root": "clean",
+      "template": "*{part}*_denoised_filtered.h5*",
+      "kind": "glob"
+    },
+    "query_path": {
+      "root": "clean",
+      "template": "{part}_query_data.h5ad",
+      "kind": "file"
+    },
+    "mapping_path": {
+      "root": "clean",
+      "template": "{part}_mapped_to_wmb.json",
+      "kind": "file"
+    },
+    "input_path": {
+      "root": "output",
+      "template": "{part}",
+      "kind": "file"
+    },
+    "raw_annotated": {
+      "root": "output",
+      "template": "{part}/{part}_raw_annotated.h5ad",
+      "kind": "file"
+    },
+    "raw_annotated_filtr": {
+      "root": "output",
+      "template": "{part}/{part}_raw_annotated_filtr.h5ad",
+      "kind": "file"
+    },
+    "raw_annotated_scDblFinder_cluster": {
+      "root": "output",
+      "template": "{part}/{part}_raw_annotated_scDblFinder_cluster.h5ad",
+      "kind": "file"
+    },
+    "processed": {
+      "root": "output",
+      "template": "{part}/{part}_processed.h5ad",
+      "kind": "file"
+    },
+    "processed_scDblFinder_cluster": {
+      "root": "output",
+      "template": "{part}/{part}_processed_scDblFinder_cluster.h5ad",
+      "kind": "file"
+    },
+    "intergrated": {
+      "root": "output",
+      "template": "{part}/{part}_intergrated.h5ad",
+      "kind": "file"
+    },
+    "intergrated_filtr": {
+      "root": "output",
+      "template": "{part}/{part}_intergrated_filtr.h5ad",
+      "kind": "file"
+    },
+    "intergrated_scDblFinder_cluster": {
+      "root": "output",
+      "template": "{part}/{part}_intergrated_scDblFinder_cluster.h5ad",
+      "kind": "file"
+    },
+    "reference": {
+      "root": "data",
+      "template": "{part}/{part}_mapping/{part}_reference.h5ad",
+      "kind": "file",
+      "parts": [
+        "DRN"
+      ]
+    },
+    "reference_mmc": {
+      "root": "data",
+      "template": "{part}/{part}_mapping/{part}_reference_mmc.h5ad",
+      "kind": "file",
+      "parts": [
+        "DRN"
+      ]
+    },
+    "query_markers_huang2019": {
+      "root": "data",
+      "template": "{part}/{part}_mapping/{part}_Huang2019_query_markers.json",
+      "kind": "file",
+      "parts": [
+        "DRN"
+      ]
+    },
+    "mapping_huang2019": {
+      "root": "data",
+      "template": "{part}/{part}_mapping/{part}_mapped_to_Huang2019.json",
+      "kind": "file",
+      "parts": [
+        "DRN"
+      ]
+    },
+    "features": {
+      "root": "samples",
+      "template": "DRN11.QSR-P.filtered.matrix/features.tsv.gz",
+      "kind": "file",
+      "parts": [
+        "DRN"
+      ]
+    },
+    "reference_counts": {
+      "root": "data",
+      "template": "{part}/{part}_mapping/{part}_reference_counts.mtx",
+      "kind": "file",
+      "parts": [
+        "DRN"
+      ]
+    },
+    "reference_genes": {
+      "root": "data",
+      "template": "{part}/{part}_mapping/{part}_reference_genes.csv",
+      "kind": "file",
+      "parts": [
+        "DRN"
+      ]
+    },
+    "reference_metadata": {
+      "root": "data",
+      "template": "{part}/{part}_mapping/{part}_reference_metadata.csv",
+      "kind": "file",
+      "parts": [
+        "DRN"
+      ]
+    },
+    "precomputed_stats_huang2019": {
+      "root": "data",
+      "template": "{part}/{part}_mapping/{part}_Huang2019_precomputed_stats.h5",
+      "kind": "file",
+      "parts": [
+        "DRN"
+      ]
+    },
+    "mart_export": {
+      "root": "data",
+      "template": "{part}/{part}_mapping/mart_export.txt",
+      "kind": "file",
+      "parts": [
+        "DRN"
+      ]
+    },
+    "shared_genes_rat_mouse": {
+      "root": "data",
+      "template": "{part}/{part}_mapping/shared_genes_rat_mouse.tsv",
+      "kind": "file",
+      "parts": [
+        "DRN"
+      ]
+    },
+    "query_mouse_symbols": {
+      "root": "data",
+      "template": "{part}/{part}_mapping/{part}_query_mouse_symbols.h5ad",
+      "kind": "file",
+      "parts": [
+        "DRN"
+      ]
+    },
+    "ref_markers_dir_huang2019": {
+      "root": "data",
+      "template": "{part}/{part}_mapping/reference_markers_{part}_Huang2019",
+      "kind": "file",
+      "parts": [
+        "DRN"
+      ]
+    }
+  }
+}

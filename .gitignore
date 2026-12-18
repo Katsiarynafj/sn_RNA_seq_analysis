@@ -1,0 +1,12 @@
+data/
+figures/
+*.h5ad
+*.h5
+*.hdf5
+*.db
+*.sqlite
+*.rds
+*.mtx
+.ipynb_checkpoints/
+__pycache__/
+paths_backup.json

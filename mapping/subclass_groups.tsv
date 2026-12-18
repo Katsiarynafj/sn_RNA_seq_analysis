@@ -1,0 +1,67 @@
+region	subclass	subclass_merged
+MPFC	L2/3 IT CTX	L2/3 IT Glu-neurons
+MPFC	L4/5 IT CTX	L5/6 IT Glu-neurons
+MPFC	L5 IT CTX	L5/6 IT Glu-neurons
+MPFC	L6 IT CTX	L5/6 IT Glu-neurons
+MPFC	Car3	L5/6 IT Glu-neurons
+MPFC	L5 PT CTX	L5 PT Glu-neurons
+MPFC	L5/6 NP CTX	L5/6 NP Glu-neurons
+MPFC	L6 CT CTX	L6 CT/L6b Glu-neurons
+MPFC	L6b CTX	L6 CT/L6b Glu-neurons
+MPFC	Pvalb	MGE-derived interneurons
+MPFC	Sst	MGE-derived interneurons
+MPFC	Sst Chodl	MGE-derived interneurons
+MPFC	Vip	CGE-derived interneurons
+MPFC	Lamp5	CGE-derived interneurons
+MPFC	Sncg	CGE-derived interneurons
+MPFC	Astro	Astrocytes
+MPFC	Oligo	Oligo
+MPFC	Micro-PVM	Microglia/macrophages
+MPFC	Endo	Vascular/meningeal cells
+MPFC	SMC-Peri	Vascular/meningeal cells
+MPFC	VLMC	Vascular/meningeal cells
+HIPO	DG	Dentate granule cells
+HIPO	CA1-ProS	CA1 pyramidal neurons
+HIPO	CA3	CA2/3 pyramidal neurons
+HIPO	CA2-IG-FC	CA2/3 pyramidal neurons
+HIPO	SUB-ProS	Subicular neurons
+HIPO	CT SUB	Subicular neurons
+HIPO	NP SUB	Subicular neurons
+HIPO	L4/5 IT CTX	Adjacent cortical neurons
+HIPO	L6 IT CTX	Adjacent cortical neurons
+HIPO	L5 PT CTX	Adjacent cortical neurons
+HIPO	L5/6 NP CTX	Adjacent cortical neurons
+HIPO	L6b CTX	Adjacent cortical neurons
+HIPO	L2/3 IT PPP	Adjacent cortical neurons
+HIPO	L5 PPP	Adjacent cortical neurons
+HIPO	NP PPP	Adjacent cortical neurons
+HIPO	L2/3 IT RHP	Adjacent cortical neurons
+HIPO	L6b/CT ENT	Adjacent cortical neurons
+HIPO	L2 IT ENTm	Adjacent cortical neurons
+HIPO	L3 IT ENT	Adjacent cortical neurons
+HIPO	Pvalb	MGE-derived interneurons
+HIPO	Sst	MGE-derived interneurons
+HIPO	Sst Chodl	MGE-derived interneurons
+HIPO	Vip	CGE-derived interneurons
+HIPO	Lamp5	CGE-derived interneurons
+HIPO	Sncg	CGE-derived interneurons
+HIPO	Astro	Astrocytes
+HIPO	Oligo	Oligo
+HIPO	Micro-PVM	Microglia/macrophages
+HIPO	Endo	Vascular/meningeal cells
+HIPO	SMC-Peri	Vascular/meningeal cells
+HIPO	VLMC	Vascular/meningeal cells
+DRN	Serotonergic Neurons	5-HT-neurons
+DRN	Dopaminergic Neurons	DA-neurons
+DRN	Glutamatergic Neurons	Glu-neurons
+DRN	GABAergic Neurons	GABA-neurons
+DRN	Astrocytes	Astrocytes
+DRN	Oligodendrocytes	Oligo
+DRN	Differentiating Oligodendrocytes	Oligo
+DRN	Polydendrocytes	Oligo
+DRN	Microglia	Microglia/macrophages
+DRN	Perivascular Macrophages	Microglia/macrophages
+DRN	Endothelial Cells	Vascular/meningeal cells
+DRN	Pericytes	Vascular/meningeal cells
+DRN	Smooth Muscle Cells	Vascular/meningeal cells
+DRN	Fibroblasts	Vascular/meningeal cells
